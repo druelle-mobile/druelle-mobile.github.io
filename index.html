@@ -61,20 +61,25 @@
   .btn.main { background: var(--violet); border-color: var(--violet); color: var(--on-accent); }
   .btn.main:hover { filter: brightness(1.08); }
 
-  .hero { display: grid; grid-template-columns: 1fr auto; gap: clamp(2rem, 7vw, 6rem); align-items: center; padding-top: clamp(1.5rem, 4vw, 3.5rem); }
-  .hero .lead { margin-top: 1.5rem; max-width: 36rem; font-size: 1.2rem; color: var(--muted); }
+  .hero { padding-top: clamp(2rem, 6vw, 5rem); }
+  .hero h1 { max-width: 15em; font-size: clamp(2.5rem, 7vw, 5.25rem); }
+  .strand { display: block; width: 100%; height: clamp(6rem, 13vw, 9.5rem); margin-top: clamp(2.5rem, 6vw, 4.5rem); overflow: visible; }
+  .hero .lead { margin-top: 1.5rem; max-width: 42rem; font-size: 1.2rem; color: var(--muted); }
   .hero .lead b { color: var(--text); font-weight: 600; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 
   /* Téléphone de démonstration */
-  .demo { width: 19.5rem; }
+  .try { background: var(--surface); }
+  .try .wrap { display: grid; grid-template-columns: 1fr auto; gap: clamp(2.5rem, 8vw, 7rem); align-items: center; }
+  .try p { max-width: 34rem; margin-top: 1.25rem; color: var(--muted); }
   .phone {
-    --s: 1; --p-bg: var(--surface); --p-text: var(--text); --p-muted: var(--muted); --p-line: var(--line); --p-acc: var(--violet); --p-on: var(--on-accent);
-    height: 30rem; border: 3px solid var(--muted); border-radius: 2.4rem; padding: .8rem; background: var(--p-bg); color: var(--p-text);
+    --s: 1; --p-bg: var(--bg); --p-text: var(--text); --p-muted: var(--muted); --p-line: var(--line); --p-acc: var(--violet); --p-on: var(--on-accent);
+    width: 19.5rem; max-width: 100%; height: 30rem; border: 3px solid var(--muted); border-radius: 2.4rem; padding: .8rem; background: var(--p-bg); color: var(--p-text);
   }
   .phone.contrast { --p-bg: #000; --p-text: #fff; --p-muted: #fff; --p-line: #fff; --p-acc: #ffe14d; --p-on: #000; }
   .phone::before { content: ""; display: block; width: .55rem; height: .55rem; margin: 0 auto .5rem; border-radius: 50%; background: var(--p-muted); }
   .screen { height: calc(100% - 1.1rem); overflow-y: auto; padding: .5rem .6rem 1rem; font-size: calc(1rem * var(--s)); line-height: 1.4; scrollbar-width: thin; border-radius: 1rem; }
+  .try .thanks { margin-top: .7em; color: inherit; }
   .screen small { font-size: .85em; color: var(--p-muted); }
   .screen legend { padding: 0; margin: .25em 0 .8em; font-size: 1.3em; font-weight: 700; line-height: 1.25; }
   .screen fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -83,12 +88,12 @@
   .opt input { flex: none; width: 1.2em; height: 1.2em; margin: 0; accent-color: var(--p-acc); }
   .send { width: 100%; min-height: 3rem; margin-top: .5em; border: 0; border-radius: 99px; background: var(--p-acc); color: var(--p-on); font: inherit; font-weight: 700; cursor: pointer; }
   .thanks { margin-top: .7em; text-align: center; }
-  .controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; max-width: 26rem; margin-top: 2rem; }
   .controls label { font-size: .95rem; font-weight: 600; }
   .controls input { display: block; width: 100%; height: 2rem; margin: 0; accent-color: var(--violet); }
   .controls .btn { font-size: .95rem; }
   .controls .btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
-  .note { margin-top: .6rem; font-size: .875rem; color: var(--muted); }
+  .try .note { margin-top: .75rem; font-size: .875rem; color: var(--muted); }
 
   /* Méthode */
   .work { background: var(--surface); }
@@ -110,6 +115,10 @@
   .job time { display: block; font-weight: 650; color: var(--violet); font-variant-numeric: tabular-nums; }
   .job.bio time { color: var(--orange); }
   .job h3 { margin-top: .1rem; font-size: 1.35rem; }
+  .job ul { margin: .6rem 0 0; padding-left: 1.15rem; display: grid; gap: .4rem; color: var(--muted); }
+  .job li::marker { color: var(--violet); }
+  .job.bio li::marker { color: var(--orange); }
+  .job li b { color: var(--text); font-weight: 650; }
   .sa { fill: var(--violet); } .sb { fill: var(--orange); } .rung { stroke: var(--line); stroke-width: 2; }
   .key { margin-top: 1rem; color: var(--muted); }
   .key b { color: var(--violet); } .key b + b, .key .o { color: var(--orange); }
@@ -125,8 +134,8 @@
   .contact p a { color: var(--text); font-weight: 600; margin-right: 1.25rem; }
 
   @media (max-width: 56rem) {
-    .hero, .work .grid { grid-template-columns: 1fr; }
-    .demo { justify-self: center; max-width: 100%; }
+    .work .grid, .try .wrap { grid-template-columns: 1fr; }
+    .phone { justify-self: center; }
   }
   @media (max-width: 40rem) {
     header nav { display: none; }
@@ -160,30 +169,7 @@
         <a class="btn" href="https://github.com/druelle-mobile">GitHub</a>
       </div>
     </div>
-
-    <div class="demo">
-      <div class="phone" id="phone">
-        <div class="screen" tabindex="0" role="group" data-fr="Écran de démonstration" data-en="Demo screen">
-          <form id="form">
-            <small><span lang="fr">Suivi du jour</span><span lang="en">Daily check-in</span></small>
-            <fieldset>
-              <legend><span lang="fr">Comment vous sentez-vous aujourd'hui ?</span><span lang="en">How are you feeling today?</span></legend>
-              <label class="opt"><input type="radio" name="f" checked><span><span lang="fr">Bien</span><span lang="en">Well</span></span></label>
-              <label class="opt"><input type="radio" name="f"><span><span lang="fr">Un peu fatigué·e</span><span lang="en">A bit tired</span></span></label>
-              <label class="opt"><input type="radio" name="f"><span><span lang="fr">J'ai des douleurs</span><span lang="en">I'm in pain</span></span></label>
-            </fieldset>
-            <button class="send"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
-            <p class="thanks" role="status" id="thanks"></p>
-          </form>
-        </div>
-      </div>
-      <div class="controls">
-        <label><span lang="fr">Taille du texte</span><span lang="en">Text size</span>
-          <input id="size" type="range" min="1" max="1.8" step="0.1" value="1"></label>
-        <button class="btn" id="contrast" type="button" aria-pressed="false"><span lang="fr">Contraste</span><span lang="en">Contrast</span></button>
-      </div>
-      <p class="note"><span lang="fr">Essayez les réglages : l'écran doit rester utilisable. Exemple fictif, rien n'est envoyé.</span><span lang="en">Try the settings: the screen has to stay usable. Fictional example, nothing is sent.</span></p>
-    </div>
+    <svg class="strand" id="strand" aria-hidden="true"></svg>
   </section>
 
   <section class="work">
@@ -206,9 +192,9 @@
             <p lang="en">I model the domain first, then build with MVVM and Clean Architecture.</p>
           </div>
           <div>
-            <h3><span lang="fr">Accessible dès la maquette</span><span lang="en">Accessible from the mockup</span></h3>
-            <p lang="fr">TalkBack, contrastes, texte agrandi : nos patients sont souvent âgés ou malvoyants. J'y travaille en amont avec les designers.</p>
-            <p lang="en">TalkBack, contrast, larger text: our patients are often older or visually impaired. I work on it early, with the designers.</p>
+            <h3><span lang="fr">Pensé pour ceux qui l'utilisent</span><span lang="en">Built around its users</span></h3>
+            <p lang="fr">Âge, vue, aisance avec le numérique, contexte d'usage : je pars des contraintes des utilisateurs et j'y adapte l'app, dès la maquette, avec les designers.</p>
+            <p lang="en">Age, eyesight, ease with technology, context of use: I start from the users' constraints and adapt the app to them, from the mockups onwards, with the designers.</p>
           </div>
           <div>
             <h3><span lang="fr">Chaque changement est traçable</span><span lang="en">Every change is traceable</span></h3>
@@ -230,8 +216,20 @@
       <ol>
         <li class="job"><time><span lang="fr">Depuis 2023</span><span lang="en">Since 2023</span></time>
           <h3><span lang="fr">Resilience, développeur Android senior</span><span lang="en">Resilience, Senior Android Developer</span></h3>
-          <p lang="fr">Application patient de télésurveillance en Kotlin et Compose, design system construit avec les designers, authentification par biométrie et passkeys. Depuis peu, le backend Kotlin/Quarkus.</p>
-          <p lang="en">Remote monitoring patient app in Kotlin and Compose, a design system built with the designers, biometric and passkey sign-in. More recently, the Kotlin/Quarkus backend.</p></li>
+          <ul lang="fr">
+            <li><b>Application patient</b> de télésurveillance en Kotlin et Compose : accessibilité avec TalkBack, authentification par biométrie et passkeys.</li>
+            <li><b>Backend Kotlin/Quarkus</b>, depuis peu : conception d'API et de modèles de domaine.</li>
+            <li><b>Produit</b> : participation active aux choix produit, rédaction des specs et des cas de test.</li>
+            <li><b>Design UI et UX</b> : travail sur les maquettes et design system en Compose, avec les designers.</li>
+            <li><b>Mises en production</b> : gestion des MEP dans un environnement contraint et réglementé, celui du dispositif médical.</li>
+          </ul>
+          <ul lang="en">
+            <li><b>Patient app</b> for remote monitoring, in Kotlin and Compose: TalkBack accessibility, biometric and passkey sign-in.</li>
+            <li><b>Kotlin/Quarkus backend</b>, more recently: API and domain model design.</li>
+            <li><b>Product</b>: active part in product decisions, writing specs and test cases.</li>
+            <li><b>UI and UX design</b>: work on the mockups and a Compose design system, with the designers.</li>
+            <li><b>Releases</b>: managing production releases in the constrained, regulated environment of medical devices.</li>
+          </ul></li>
         <li class="job"><time>2020 – 2023</time>
           <h3><span lang="fr">Ad Scientiam, développeur Android</span><span lang="en">Ad Scientiam, Android Developer</span></h3>
           <p lang="fr">Applications pour des patients atteints de sclérose en plaques, dont MSCopilot®. Tests de marche, de dextérité et de cognition, sous IEC 62304 et ISO 13485.</p>
@@ -242,21 +240,90 @@
           <p lang="en">Logistics apps on rugged Zebra, Honeywell and Datalogic devices: inventory, stock, barcode and RFID scanning.</p></li>
         <li class="job"><time>2014 – 2017</time>
           <h3><span lang="fr">La reconversion</span><span lang="en">The switch to software</span></h3>
-          <p lang="fr">Master 2 en informatique à Tours, systèmes et réseaux chez Netixia et OpenIP, formation de développeur au CEFIM, puis première app Android en stage chez InterviewApp.</p>
-          <p lang="en">Master's year in computer science in Tours, systems and networks at Netixia and OpenIP, developer training at CEFIM, then a first Android app as an intern at InterviewApp.</p></li>
+          <ul lang="fr">
+            <li><b>2017</b> : première application Android, en stage chez InterviewApp.</li>
+            <li><b>2016 – 2017</b> : formation Développeur Logiciel au CEFIM.</li>
+            <li><b>2015 – 2016</b> : technicien de production chez OpenIP.</li>
+            <li><b>2015</b> : stage chez Netixia, migration de serveurs DNS et SMTP entre deux data centers.</li>
+            <li><b>2014 – 2015</b> : Master 2 Compétence Complémentaire en Informatique, à Tours.</li>
+          </ul>
+          <ul lang="en">
+            <li><b>2017</b>: first Android app, as an intern at InterviewApp.</li>
+            <li><b>2016 – 2017</b>: Software Developer training at CEFIM.</li>
+            <li><b>2015 – 2016</b>: production technician at OpenIP.</li>
+            <li><b>2015</b>: internship at Netixia, migrating DNS and SMTP servers between two data centres.</li>
+            <li><b>2014 – 2015</b>: Master's in Computer Science for graduates of other fields (second year), in Tours.</li>
+          </ul></li>
         <li class="job bio"><time>2013 – 2014</time>
           <h3><span lang="fr">CNRS, stages de recherche</span><span lang="en">CNRS, research internships</span></h3>
-          <p lang="fr">Génétique des populations : le choix du partenaire chez le crapaud sonneur à ventre jaune, puis les tortues d'Hermann dans un paysage fragmenté.</p>
-          <p lang="en">Population genetics: mate choice in the yellow-bellied toad, then Hermann's tortoises in a fragmented landscape.</p></li>
+          <p lang="fr">Deux stages de recherche en génétique des populations, avec la rédaction d'un mémoire sur chaque sujet.</p>
+          <p lang="en">Two research internships in population genetics, with a dissertation written on each topic.</p>
+          <ul lang="fr">
+            <li><b>2014, Montpellier</b> : les tortues d'Hermann dans un paysage fragmenté.</li>
+            <li><b>2013, Lyon</b> : le choix du partenaire chez le crapaud sonneur à ventre jaune.</li>
+          </ul>
+          <ul lang="en">
+            <li><b>2014, Montpellier</b>: Hermann's tortoises in a fragmented landscape.</li>
+            <li><b>2013, Lyon</b>: mate choice in the yellow-bellied toad.</li>
+          </ul></li>
         <li class="job bio"><time>2007 – 2014</time>
-          <h3><span lang="fr">Études de biologie</span><span lang="en">Biology studies</span></h3>
-          <p lang="fr">Licence de génétique et master 1 en écologie comportementale à Tours, puis master en environnement et biodiversité à l'École Pratique des Hautes Études.</p>
-          <p lang="en">Bachelor's in genetics and first master's year in behavioural ecology in Tours, then a master's in environment and biodiversity at the École Pratique des Hautes Études.</p></li>
+          <h3><span lang="fr">Du bac au master de biologie</span><span lang="en">From high school to a biology master's</span></h3>
+          <ul lang="fr">
+            <li><b>2013 – 2014</b> : Master 2 Environnement et Gestion de la Biodiversité, à l'École Pratique des Hautes Études.</li>
+            <li><b>2012 – 2013</b> : Master 1 Écologie Comportementale, Évolution et Biodiversité, à Tours.</li>
+            <li><b>2011 – 2012</b> : Licence 3 Génétique, à Tours.</li>
+            <li><b>2010 – 2011</b> : Licence 3 Biochimie, à Tours.</li>
+            <li><b>2009 – 2010</b> : Licence 2 Biologie Générale, à Tours.</li>
+            <li><b>2008 – 2009</b> : Licence 1 Biologie Générale, à Tours.</li>
+            <li><b>2007 – 2008</b> : PCEM 1, première année de Médecine, à Tours.</li>
+            <li><b>2007</b> : Baccalauréat S, à Tours.</li>
+          </ul>
+          <ul lang="en">
+            <li><b>2013 – 2014</b>: Master's in Environment and Biodiversity Management (second year), at the École Pratique des Hautes Études.</li>
+            <li><b>2012 – 2013</b>: Master's in Behavioural Ecology, Evolution and Biodiversity (first year), in Tours.</li>
+            <li><b>2011 – 2012</b>: Bachelor's in Genetics (third year), in Tours.</li>
+            <li><b>2010 – 2011</b>: Bachelor's in Biochemistry (third year), in Tours.</li>
+            <li><b>2009 – 2010</b>: Bachelor's in General Biology (second year), in Tours.</li>
+            <li><b>2008 – 2009</b>: Bachelor's in General Biology (first year), in Tours.</li>
+            <li><b>2007 – 2008</b>: First year of Medical School (PCEM 1), in Tours.</li>
+            <li><b>2007</b>: Baccalauréat S (high school diploma, science track), in Tours.</li>
+          </ul></li>
       </ol>
     </div>
   </section>
 
-  <section class="wrap" id="projets" style="padding-top:0">
+  <section class="try" id="accessibilite">
+    <div class="wrap">
+      <div>
+        <h2><span lang="fr">L'accessibilité, à essayer</span><span lang="en">Accessibility, hands on</span></h2>
+        <p lang="fr">Un patient peut agrandir le texte de son téléphone ou renforcer les contrastes. L'écran doit rester lisible, et chaque bouton facile à toucher. Changez les réglages pour voir comment il s'adapte.</p>
+        <p lang="en">A patient may enlarge the text on their phone or raise the contrast. The screen has to stay readable, and every button easy to tap. Change the settings to see how it adapts.</p>
+        <div class="controls">
+        <label><span lang="fr">Taille du texte</span><span lang="en">Text size</span>
+          <input id="size" type="range" min="1" max="1.8" step="0.1" value="1"></label>
+        <button class="btn" id="contrast" type="button" aria-pressed="false"><span lang="fr">Contraste</span><span lang="en">Contrast</span></button>
+        </div>
+        <p class="note"><span lang="fr">Exemple fictif, rien n'est envoyé.</span><span lang="en">Fictional example, nothing is sent.</span></p>
+      </div>
+      <div class="phone" id="phone">
+        <div class="screen" tabindex="0" role="group" data-fr="Écran de démonstration" data-en="Demo screen">
+          <form id="form">
+            <small><span lang="fr">Suivi du jour</span><span lang="en">Daily check-in</span></small>
+            <fieldset>
+              <legend><span lang="fr">Comment vous sentez-vous aujourd'hui ?</span><span lang="en">How are you feeling today?</span></legend>
+              <label class="opt"><input type="radio" name="f" checked><span><span lang="fr">Bien</span><span lang="en">Well</span></span></label>
+              <label class="opt"><input type="radio" name="f"><span><span lang="fr">Un peu fatigué·e</span><span lang="en">A bit tired</span></span></label>
+              <label class="opt"><input type="radio" name="f"><span><span lang="fr">J'ai des douleurs</span><span lang="en">I'm in pain</span></span></label>
+            </fieldset>
+            <button class="send"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
+            <p class="thanks" role="status" id="thanks"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projets">
     <h2><span lang="fr">Projets perso</span><span lang="en">Side projects</span></h2>
     <div class="projects">
       <article class="project">
@@ -295,7 +362,7 @@
     root.lang = root.lang === 'fr' ? 'en' : 'fr';
     try { localStorage.setItem('lang', root.lang); } catch (e) {}
     $('thanks').textContent = '';
-    labels(); build();
+    labels();
   });
 
   $('size').addEventListener('input', function () { $('phone').style.setProperty('--s', this.value); });
@@ -309,37 +376,44 @@
     $('thanks').scrollIntoView({ block: 'nearest' });
   });
 
-  // Hélice du parcours : sa rotation suit le défilement.
-  var svg = $('helix'), NS = 'http://www.w3.org/2000/svg', nodes = [], half = 0, STEP = 17;
+  // Hélices de l'accueil et du parcours : leur rotation suit le défilement.
+  var NS = 'http://www.w3.org/2000/svg', STEP = 17;
   var still = matchMedia('(prefers-reduced-motion: reduce)');
-  function el(tag, cls) { var e = document.createElementNS(NS, tag); e.setAttribute('class', cls); svg.appendChild(e); return e; }
-  function build() {
-    var h = $('path').clientHeight, w = svg.getBoundingClientRect().width;
-    svg.textContent = ''; nodes = []; half = w / 2 - 6;
-    for (var y = 8; y < h; y += STEP) {
-      var n = { y: y, r: el('line', 'rung'), a: el('circle', 'sa'), b: el('circle', 'sb') };
-      n.r.setAttribute('y1', y); n.r.setAttribute('y2', y);
-      n.a.setAttribute('cy', y); n.b.setAttribute('cy', y);
-      nodes.push(n);
+  function helix(svg, across) {
+    var nodes = [], half = 0;
+    // u : le long de l'hélice ; v : en travers
+    var u = across ? 'x' : 'y', v = across ? 'y' : 'x';
+    function el(tag, cls) { var e = document.createElementNS(NS, tag); e.setAttribute('class', cls); svg.appendChild(e); return e; }
+    function draw() {
+      var turn = still.matches ? 0 : scrollY / 170, c = half + 6;
+      nodes.forEach(function (n, i) {
+        var p = i * .33 + turn, d = Math.cos(p) * half, z = Math.sin(p);
+        n.r.setAttribute(v + '1', c - d); n.r.setAttribute(v + '2', c + d);
+        n.a.setAttribute('c' + v, c + d); n.b.setAttribute('c' + v, c - d);
+        n.a.setAttribute('r', 4.6 + z * 1.4); n.b.setAttribute('r', 4.6 - z * 1.4);
+      });
     }
-    draw();
+    function build() {
+      var box = svg.getBoundingClientRect(), len = across ? box.width : box.height;
+      svg.textContent = ''; nodes = []; half = (across ? box.height : box.width) / 2 - 6;
+      for (var t = 8; t < len; t += STEP) {
+        var n = { r: el('line', 'rung'), a: el('circle', 'sa'), b: el('circle', 'sb') };
+        n.r.setAttribute(u + '1', t); n.r.setAttribute(u + '2', t);
+        n.a.setAttribute('c' + u, t); n.b.setAttribute('c' + u, t);
+        nodes.push(n);
+      }
+      draw();
+    }
+    new ResizeObserver(build).observe(svg.parentNode);
+    build();
+    return draw;
   }
-  function draw() {
-    var turn = still.matches ? 0 : scrollY / 170, c = half + 6;
-    nodes.forEach(function (n, i) {
-      var p = i * .33 + turn, x = Math.cos(p) * half, z = Math.sin(p);
-      n.r.setAttribute('x1', c - x); n.r.setAttribute('x2', c + x);
-      n.a.setAttribute('cx', c + x); n.b.setAttribute('cx', c - x);
-      n.a.setAttribute('r', 4.6 + z * 1.4); n.b.setAttribute('r', 4.6 - z * 1.4);
-    });
-  }
-  var queued = false;
+  var draws = [helix($('strand'), true), helix($('helix'), false)], queued = false;
   addEventListener('scroll', function () {
     if (queued) return; queued = true;
-    requestAnimationFrame(function () { queued = false; draw(); });
+    requestAnimationFrame(function () { queued = false; draws.forEach(function (d) { d(); }); });
   }, { passive: true });
-  new ResizeObserver(build).observe($('path'));
-  labels(); build();
+  labels();
 })();
 </script>
 </body>
