@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoffrey Druelle · Senior Android Engineer</title>
+<meta name="description" content="Développeur Android senior, spécialisé dans les dispositifs médicaux. Kotlin, Jetpack Compose, Clean Architecture. Basé à Tours, en remote.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Geoffrey Druelle · Senior Android Engineer">
+<meta property="og:description" content="De la génétique aux applications médicales. Kotlin, Jetpack Compose, Clean Architecture.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M9 3c0 13 14 13 14 26' stroke='%238b5cf6'/%3E%3Cpath d='M23 3C23 16 9 16 9 29' stroke='%23f0803c'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+  // Choix de la langue avant l'affichage : ?lang=, puis dernier choix, puis navigateur.
+  (function () {
+    var l = new URLSearchParams(location.search).get('lang');
+    try { l = l || localStorage.getItem('lang'); } catch (e) {}
+    l = l || navigator.language || 'fr';
+    document.documentElement.lang = /^fr/i.test(l) ? 'fr' : 'en';
+  })();
+</script>
+<style>
+  :root {
+    --bg: #fff; --surface: #f6f3fc; --text: #1e1829; --muted: #5f576e; --line: #dcd4ea;
+    --violet: #6b3fd4; --orange: #b84a00; --on-accent: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #120e1b; --surface: #1c1629; --text: #f3effa; --muted: #ada4be; --line: #3a304c;
+      --violet: #b89cff; --orange: #ff9a52; --on-accent: #120e1b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+  html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  .wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--violet); text-decoration-thickness: 2px; }
+  a:hover { color: var(--violet); }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 5.4vw, 4.1rem); font-weight: 750; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 720; }
+  h3 { font-size: 1.2rem; line-height: 1.35; }
+  section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+
+  header { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.25rem; }
+  header strong { margin-right: auto; }
+  header nav { display: flex; gap: 1.5rem; }
+  header nav a { text-decoration: none; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.15rem;
+    border: 1.5px solid var(--line); border-radius: 99px; background: none; color: var(--text);
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--violet); }
+  .btn.main { background: var(--violet); border-color: var(--violet); color: var(--on-accent); }
+  .btn.main:hover { filter: brightness(1.08); }
+
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: clamp(2rem, 7vw, 6rem); align-items: center; padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+  .hero .lead { margin-top: 1.5rem; max-width: 36rem; font-size: 1.2rem; color: var(--muted); }
+  .hero .lead b { color: var(--text); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+  /* Téléphone de démonstration */
+  .demo { width: 19.5rem; }
+  .phone {
+    --s: 1; --p-bg: var(--surface); --p-text: var(--text); --p-muted: var(--muted); --p-line: var(--line); --p-acc: var(--violet); --p-on: var(--on-accent);
+    height: 30rem; border: 3px solid var(--muted); border-radius: 2.4rem; padding: .8rem; background: var(--p-bg); color: var(--p-text);
+  }
+  .phone.contrast { --p-bg: #000; --p-text: #fff; --p-muted: #fff; --p-line: #fff; --p-acc: #ffe14d; --p-on: #000; }
+  .phone::before { content: ""; display: block; width: .55rem; height: .55rem; margin: 0 auto .5rem; border-radius: 50%; background: var(--p-muted); }
+  .screen { height: calc(100% - 1.1rem); overflow-y: auto; padding: .5rem .6rem 1rem; font-size: calc(1rem * var(--s)); line-height: 1.4; scrollbar-width: thin; border-radius: 1rem; }
+  .screen small { font-size: .85em; color: var(--p-muted); }
+  .screen legend { padding: 0; margin: .25em 0 .8em; font-size: 1.3em; font-weight: 700; line-height: 1.25; }
+  .screen fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .opt { display: flex; align-items: center; gap: .65em; min-height: 3rem; padding: .5em .8em; margin-bottom: .5em; border: 1.5px solid var(--p-line); border-radius: .9rem; cursor: pointer; }
+  .opt:has(:checked) { border-color: var(--p-acc); box-shadow: inset 0 0 0 1px var(--p-acc); }
+  .opt input { flex: none; width: 1.2em; height: 1.2em; margin: 0; accent-color: var(--p-acc); }
+  .send { width: 100%; min-height: 3rem; margin-top: .5em; border: 0; border-radius: 99px; background: var(--p-acc); color: var(--p-on); font: inherit; font-weight: 700; cursor: pointer; }
+  .thanks { margin-top: .7em; text-align: center; }
+  .controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .controls label { font-size: .95rem; font-weight: 600; }
+  .controls input { display: block; width: 100%; height: 2rem; margin: 0; accent-color: var(--violet); }
+  .controls .btn { font-size: .95rem; }
+  .controls .btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .note { margin-top: .6rem; font-size: .875rem; color: var(--muted); }
+
+  /* Méthode */
+  .work { background: var(--surface); }
+  .work .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 5rem); margin-top: 2.5rem; }
+  .ci dl { margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+  .ci dt { font-weight: 600; }
+  .ci dd { margin: .3rem 0 0; display: flex; align-items: center; gap: .75rem; white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar { height: 1.75rem; border-radius: .4rem; background: var(--orange); }
+  .bar.after { background: linear-gradient(90deg, var(--violet) 55.5%, color-mix(in srgb, var(--violet) 45%, transparent) 55.5%); }
+  .rules { display: grid; gap: 1.75rem; align-content: start; }
+  .work p, .job p, .project p { color: var(--muted); margin-top: .35rem; }
+  .work .stack { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+
+  /* Parcours */
+  .path { position: relative; margin-top: 3rem; padding-left: 9rem; }
+  .path svg { position: absolute; left: 0; top: 0; width: 6.5rem; height: 100%; overflow: visible; }
+  .path ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3.25rem; }
+  .job { max-width: 42rem; }
+  .job time { display: block; font-weight: 650; color: var(--violet); font-variant-numeric: tabular-nums; }
+  .job.bio time { color: var(--orange); }
+  .job h3 { margin-top: .1rem; font-size: 1.35rem; }
+  .sa { fill: var(--violet); } .sb { fill: var(--orange); } .rung { stroke: var(--line); stroke-width: 2; }
+  .key { margin-top: 1rem; color: var(--muted); }
+  .key b { color: var(--violet); } .key b + b, .key .o { color: var(--orange); }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); margin-top: 2.5rem; }
+  .project { border-top: 3px solid var(--violet); padding-top: 1.25rem; }
+  .project + .project { border-color: var(--orange); }
+  .project .tech { color: var(--text); font-weight: 600; font-size: .95rem; margin-top: .9rem; }
+
+  .contact { background: var(--surface); }
+  .contact .mail { display: inline-block; margin-top: 1.5rem; font-size: clamp(1.3rem, 4vw, 2.2rem); font-weight: 650; letter-spacing: -.02em; }
+  .contact p { margin-top: 1.25rem; color: var(--muted); }
+  .contact p a { color: var(--text); font-weight: 600; margin-right: 1.25rem; }
+
+  @media (max-width: 56rem) {
+    .hero, .work .grid { grid-template-columns: 1fr; }
+    .demo { justify-self: center; max-width: 100%; }
+  }
+  @media (max-width: 40rem) {
+    header nav { display: none; }
+    .projects { grid-template-columns: 1fr; }
+    .path { padding-left: 4rem; }
+    .path svg { width: 2.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <strong>Geoffrey Druelle</strong>
+  <nav aria-label="Navigation">
+    <a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Career</span></a>
+    <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="btn" id="lang" type="button"><span lang="fr">English</span><span lang="en">Français</span></button>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1><span lang="fr">Je développe des apps Android pour des patients.</span><span lang="en">I build Android apps for patients.</span></h1>
+      <p class="lead" lang="fr">Développeur Android senior chez <b>Resilience</b>, je travaille sur l'application patient d'une solution de télésurveillance en oncologie. J'ai étudié la génétique avant le code, et je ne fais que du médical depuis 2020.</p>
+      <p class="lead" lang="en">I'm a senior Android engineer at <b>Resilience</b>, working on the patient app of a remote monitoring solution for oncology. I studied genetics before code, and have worked only on medical apps since 2020.</p>
+      <div class="actions">
+        <a class="btn main" href="mailto:geoffrey@druelle.ovh"><span lang="fr">M'écrire</span><span lang="en">Email me</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/geoffrey-druelle">LinkedIn</a>
+        <a class="btn" href="https://github.com/druelle-mobile">GitHub</a>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="phone" id="phone">
+        <div class="screen" tabindex="0" role="group" data-fr="Écran de démonstration" data-en="Demo screen">
+          <form id="form">
+            <small><span lang="fr">Suivi du jour</span><span lang="en">Daily check-in</span></small>
+            <fieldset>
+              <legend><span lang="fr">Comment vous sentez-vous aujourd'hui ?</span><span lang="en">How are you feeling today?</span></legend>
+              <label class="opt"><input type="radio" name="f" checked><span><span lang="fr">Bien</span><span lang="en">Well</span></span></label>
+              <label class="opt"><input type="radio" name="f"><span><span lang="fr">Un peu fatigué·e</span><span lang="en">A bit tired</span></span></label>
+              <label class="opt"><input type="radio" name="f"><span><span lang="fr">J'ai des douleurs</span><span lang="en">I'm in pain</span></span></label>
+            </fieldset>
+            <button class="send"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
+            <p class="thanks" role="status" id="thanks"></p>
+          </form>
+        </div>
+      </div>
+      <div class="controls">
+        <label><span lang="fr">Taille du texte</span><span lang="en">Text size</span>
+          <input id="size" type="range" min="1" max="1.8" step="0.1" value="1"></label>
+        <button class="btn" id="contrast" type="button" aria-pressed="false"><span lang="fr">Contraste</span><span lang="en">Contrast</span></button>
+      </div>
+      <p class="note"><span lang="fr">Essayez les réglages : l'écran doit rester utilisable. Exemple fictif, rien n'est envoyé.</span><span lang="en">Try the settings: the screen has to stay usable. Fictional example, nothing is sent.</span></p>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="wrap">
+      <h2><span lang="fr">Ma façon de travailler</span><span lang="en">How I work</span></h2>
+      <div class="grid">
+        <div class="ci">
+          <h3><span lang="fr">Une CI qu'on n'attend plus</span><span lang="en">CI nobody waits for</span></h3>
+          <p lang="fr">Chez Resilience, j'ai refondu la CI GitHub Actions, avec le cache Gradle et <code>setup-gradle</code>.</p>
+          <p lang="en">At Resilience, I reworked the GitHub Actions CI with Gradle caching and <code>setup-gradle</code>.</p>
+          <dl>
+            <div><dt><span lang="fr">Avant</span><span lang="en">Before</span></dt><dd><span class="bar" style="width:78%"></span>30 min</dd></div>
+            <div><dt><span lang="fr">Après</span><span lang="en">After</span></dt><dd><span class="bar after" style="width:23.4%"></span><span lang="fr">5 à 9 min</span><span lang="en">5 to 9 min</span></dd></div>
+          </dl>
+        </div>
+        <div class="rules">
+          <div>
+            <h3><span lang="fr">Le métier avant l'interface</span><span lang="en">Domain before UI</span></h3>
+            <p lang="fr">Je modélise le domaine d'abord, puis je construis en MVVM et Clean Architecture.</p>
+            <p lang="en">I model the domain first, then build with MVVM and Clean Architecture.</p>
+          </div>
+          <div>
+            <h3><span lang="fr">Accessible dès la maquette</span><span lang="en">Accessible from the mockup</span></h3>
+            <p lang="fr">TalkBack, contrastes, texte agrandi : nos patients sont souvent âgés ou malvoyants. J'y travaille en amont avec les designers.</p>
+            <p lang="en">TalkBack, contrast, larger text: our patients are often older or visually impaired. I work on it early, with the designers.</p>
+          </div>
+          <div>
+            <h3><span lang="fr">Chaque changement est traçable</span><span lang="en">Every change is traceable</span></h3>
+            <p lang="fr">Dispositif médical de classe IIa : dépendances verrouillées, versions figées, changements documentés.</p>
+            <p lang="en">Class IIa medical device: locked dependencies, pinned versions, documented changes.</p>
+          </div>
+        </div>
+      </div>
+      <p class="stack">Kotlin, Jetpack Compose, Coroutines/Flow, Koin, Retrofit, Room, Quarkus, JUnit, MockK, Kover, SonarCloud, GitHub Actions, Gradle</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="parcours">
+    <h2><span lang="fr">De la génétique aux apps médicales</span><span lang="en">From genetics to medical apps</span></h2>
+    <p class="key" lang="fr">Deux brins : <b>le logiciel</b> et <span class="o"><strong>la biologie</strong></span>.</p>
+    <p class="key" lang="en">Two strands: <b>software</b> and <span class="o"><strong>biology</strong></span>.</p>
+    <div class="path" id="path">
+      <svg id="helix" aria-hidden="true"></svg>
+      <ol>
+        <li class="job"><time><span lang="fr">Depuis 2023</span><span lang="en">Since 2023</span></time>
+          <h3><span lang="fr">Resilience, développeur Android senior</span><span lang="en">Resilience, Senior Android Developer</span></h3>
+          <p lang="fr">Application patient de télésurveillance en Kotlin et Compose, design system construit avec les designers, authentification par biométrie et passkeys. Depuis peu, le backend Kotlin/Quarkus.</p>
+          <p lang="en">Remote monitoring patient app in Kotlin and Compose, a design system built with the designers, biometric and passkey sign-in. More recently, the Kotlin/Quarkus backend.</p></li>
+        <li class="job"><time>2020 – 2023</time>
+          <h3><span lang="fr">Ad Scientiam, développeur Android</span><span lang="en">Ad Scientiam, Android Developer</span></h3>
+          <p lang="fr">Applications pour des patients atteints de sclérose en plaques, dont MSCopilot®. Tests de marche, de dextérité et de cognition, sous IEC 62304 et ISO 13485.</p>
+          <p lang="en">Apps for people living with multiple sclerosis, including MSCopilot®. Walking, dexterity and cognition tests, under IEC 62304 and ISO 13485.</p></li>
+        <li class="job"><time>2018 – 2020</time>
+          <h3><span lang="fr">Timcod, développeur et support N2</span><span lang="en">Timcod, Developer and L2 Support</span></h3>
+          <p lang="fr">Applications de logistique sur terminaux durcis Zebra, Honeywell et Datalogic : inventaire, stocks, lecture de codes-barres et RFID.</p>
+          <p lang="en">Logistics apps on rugged Zebra, Honeywell and Datalogic devices: inventory, stock, barcode and RFID scanning.</p></li>
+        <li class="job"><time>2014 – 2017</time>
+          <h3><span lang="fr">La reconversion</span><span lang="en">The switch to software</span></h3>
+          <p lang="fr">Master 2 en informatique à Tours, systèmes et réseaux chez Netixia et OpenIP, formation de développeur au CEFIM, puis première app Android en stage chez InterviewApp.</p>
+          <p lang="en">Master's year in computer science in Tours, systems and networks at Netixia and OpenIP, developer training at CEFIM, then a first Android app as an intern at InterviewApp.</p></li>
+        <li class="job bio"><time>2013 – 2014</time>
+          <h3><span lang="fr">CNRS, stages de recherche</span><span lang="en">CNRS, research internships</span></h3>
+          <p lang="fr">Génétique des populations : le choix du partenaire chez le crapaud sonneur à ventre jaune, puis les tortues d'Hermann dans un paysage fragmenté.</p>
+          <p lang="en">Population genetics: mate choice in the yellow-bellied toad, then Hermann's tortoises in a fragmented landscape.</p></li>
+        <li class="job bio"><time>2007 – 2014</time>
+          <h3><span lang="fr">Études de biologie</span><span lang="en">Biology studies</span></h3>
+          <p lang="fr">Licence de génétique et master 1 en écologie comportementale à Tours, puis master en environnement et biodiversité à l'École Pratique des Hautes Études.</p>
+          <p lang="en">Bachelor's in genetics and first master's year in behavioural ecology in Tours, then a master's in environment and biodiversity at the École Pratique des Hautes Études.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="projets" style="padding-top:0">
+    <h2><span lang="fr">Projets perso</span><span lang="en">Side projects</span></h2>
+    <div class="projects">
+      <article class="project">
+        <h3>Android Resource Analyzer</h3>
+        <p lang="fr">Repère les ressources, classes et assets inutilisés d'un projet Android sans lancer Gradle, puis génère les scripts de nettoyage.</p>
+        <p lang="en">Finds unused resources, classes and assets in an Android project without running Gradle, then generates the cleanup scripts.</p>
+        <p class="tech">Python, Flask · <span lang="fr">code pas encore public</span><span lang="en">code not public yet</span></p>
+      </article>
+      <article class="project">
+        <h3>Parcel Tracker</h3>
+        <p lang="fr">Application Android de suivi de colis, avec scan de codes-barres et synchronisation en arrière-plan.</p>
+        <p lang="en">Android app to track parcels, with barcode scanning and background sync.</p>
+        <p class="tech">Kotlin, Compose, Room, ML Kit · <span lang="fr">code pas encore public</span><span lang="en">code not public yet</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2><span lang="fr">Parlons-en</span><span lang="en">Get in touch</span></h2>
+      <a class="mail" href="mailto:geoffrey@druelle.ovh">geoffrey@druelle.ovh</a>
+      <p><a href="https://www.linkedin.com/in/geoffrey-druelle">LinkedIn</a><a href="https://github.com/druelle-mobile">GitHub</a></p>
+      <p><span lang="fr">Basé à Tours, en remote. Français et anglais.</span><span lang="en">Based in Tours, France, working remotely. French and English.</span></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); };
+
+  function labels() {
+    document.querySelectorAll('[data-fr]').forEach(function (e) { e.setAttribute('aria-label', e.dataset[root.lang]); });
+  }
+  $('lang').addEventListener('click', function () {
+    root.lang = root.lang === 'fr' ? 'en' : 'fr';
+    try { localStorage.setItem('lang', root.lang); } catch (e) {}
+    $('thanks').textContent = '';
+    labels(); build();
+  });
+
+  $('size').addEventListener('input', function () { $('phone').style.setProperty('--s', this.value); });
+  $('contrast').addEventListener('click', function () {
+    var on = $('phone').classList.toggle('contrast');
+    this.setAttribute('aria-pressed', on);
+  });
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('thanks').textContent = root.lang === 'fr' ? "Merci, c'est noté." : 'Thanks, noted.';
+    $('thanks').scrollIntoView({ block: 'nearest' });
+  });
+
+  // Hélice du parcours : sa rotation suit le défilement.
+  var svg = $('helix'), NS = 'http://www.w3.org/2000/svg', nodes = [], half = 0, STEP = 17;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  function el(tag, cls) { var e = document.createElementNS(NS, tag); e.setAttribute('class', cls); svg.appendChild(e); return e; }
+  function build() {
+    var h = $('path').clientHeight, w = svg.getBoundingClientRect().width;
+    svg.textContent = ''; nodes = []; half = w / 2 - 6;
+    for (var y = 8; y < h; y += STEP) {
+      var n = { y: y, r: el('line', 'rung'), a: el('circle', 'sa'), b: el('circle', 'sb') };
+      n.r.setAttribute('y1', y); n.r.setAttribute('y2', y);
+      n.a.setAttribute('cy', y); n.b.setAttribute('cy', y);
+      nodes.push(n);
+    }
+    draw();
+  }
+  function draw() {
+    var turn = still.matches ? 0 : scrollY / 170, c = half + 6;
+    nodes.forEach(function (n, i) {
+      var p = i * .33 + turn, x = Math.cos(p) * half, z = Math.sin(p);
+      n.r.setAttribute('x1', c - x); n.r.setAttribute('x2', c + x);
+      n.a.setAttribute('cx', c + x); n.b.setAttribute('cx', c - x);
+      n.a.setAttribute('r', 4.6 + z * 1.4); n.b.setAttribute('r', 4.6 - z * 1.4);
+    });
+  }
+  var queued = false;
+  addEventListener('scroll', function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; draw(); });
+  }, { passive: true });
+  new ResizeObserver(build).observe($('path'));
+  labels(); build();
+})();
+</script>
+</body>
+</html>
